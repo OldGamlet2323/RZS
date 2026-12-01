@@ -6,3 +6,4 @@
 |---|---|
 | ПЗ 1.3 — CRUD власної сутності `Movie` | [PZ-1/requests.md](PZ-1/requests.md) |
 | ПЗ 1.5 — тести та обробка помилок | [PZ-15/requests](PZ-15/requests.md) |
+| ПЗ 2.3 — CRUD у PostgreSQL, пагінація і сортування | [PZ-2-3/requests.md](PZ-2-3/requests.md) |

@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: movielib
+  datasource:
+    url: jdbc:postgresql://localhost:5433/movielib
+    username: movielib
+    password: movielib
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+        serialization-mode: via_dto
+
+server:
+  port: 8085

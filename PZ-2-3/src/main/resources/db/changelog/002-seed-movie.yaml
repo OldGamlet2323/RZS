@@ -1,0 +1,59 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-movie
+      author: andriy
+      changes:
+        - insert:
+            tableName: movie
+            columns:
+              - column: { name: title, value: "Inception" }
+              - column: { name: director, value: "Christopher Nolan" }
+              - column: { name: release_year, valueNumeric: 2010 }
+              - column: { name: genre, value: "Sci-Fi" }
+              - column: { name: rating, valueNumeric: 8.8 }
+              - column: { name: poster_url, value: "/posters/inception.jpg" }
+        - insert:
+            tableName: movie
+            columns:
+              - column: { name: title, value: "The Godfather" }
+              - column: { name: director, value: "Francis Ford Coppola" }
+              - column: { name: release_year, valueNumeric: 1972 }
+              - column: { name: genre, value: "Crime" }
+              - column: { name: rating, valueNumeric: 9.2 }
+              - column: { name: poster_url, value: "/posters/godfather.jpg" }
+        - insert:
+            tableName: movie
+            columns:
+              - column: { name: title, value: "Spirited Away" }
+              - column: { name: director, value: "Hayao Miyazaki" }
+              - column: { name: release_year, valueNumeric: 2001 }
+              - column: { name: genre, value: "Animation" }
+              - column: { name: rating, valueNumeric: 8.6 }
+              - column: { name: poster_url, value: "/posters/spirited-away.jpg" }
+        - insert:
+            tableName: movie
+            columns:
+              - column: { name: title, value: "Interstellar" }
+              - column: { name: director, value: "Christopher Nolan" }
+              - column: { name: release_year, valueNumeric: 2014 }
+              - column: { name: genre, value: "Sci-Fi" }
+              - column: { name: rating, valueNumeric: 8.7 }
+              - column: { name: poster_url, value: "/posters/interstellar.jpg" }
+        - insert:
+            tableName: movie
+            columns:
+              - column: { name: title, value: "Pulp Fiction" }
+              - column: { name: director, value: "Quentin Tarantino" }
+              - column: { name: release_year, valueNumeric: 1994 }
+              - column: { name: genre, value: "Crime" }
+              - column: { name: rating, valueNumeric: 8.9 }
+              - column: { name: poster_url, value: "/posters/pulp-fiction.jpg" }
+        - insert:
+            tableName: movie
+            columns:
+              - column: { name: title, value: "The Grand Budapest Hotel" }
+              - column: { name: director, value: "Wes Anderson" }
+              - column: { name: release_year, valueNumeric: 2014 }
+              - column: { name: genre, value: "Comedy" }
+              - column: { name: rating, valueNumeric: 8.1 }
+              - column: { name: poster_url, value: "/posters/grand-budapest-hotel.jpg" }
