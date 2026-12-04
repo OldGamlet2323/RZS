@@ -1,0 +1,61 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-add-search-vector
+      author: andriy
+      changes:
+        - sql:
+            sql: ALTER TABLE movie ADD COLUMN search_vector tsvector;
+      rollback:
+        - sql:
+            sql: ALTER TABLE movie DROP COLUMN search_vector;
+
+  - changeSet:
+      id: 008-fill-search-vector
+      author: andriy
+      changes:
+        - sql:
+            sql: |
+              UPDATE movie m SET search_vector =
+                  setweight(to_tsvector('simple', coalesce(m.title, '')), 'A') ||
+                  setweight(to_tsvector('simple', coalesce(m.genre, '')), 'B') ||
+                  setweight(to_tsvector('simple',
+                      coalesce((SELECT d.name FROM director d WHERE d.id = m.director_id), '')), 'B');
+
+  - changeSet:
+      id: 008-search-vector-gin-index
+      author: andriy
+      changes:
+        - sql:
+            sql: CREATE INDEX movie_search_vector_idx ON movie USING GIN (search_vector);
+      rollback:
+        - sql:
+            sql: DROP INDEX movie_search_vector_idx;
+
+  - changeSet:
+      id: 008-search-vector-trigger
+      author: andriy
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE FUNCTION movie_search_vector_update() RETURNS trigger
+              LANGUAGE plpgsql
+              AS $$
+              BEGIN
+                  NEW.search_vector :=
+                      setweight(to_tsvector('simple', coalesce(NEW.title, '')), 'A') ||
+                      setweight(to_tsvector('simple', coalesce(NEW.genre, '')), 'B') ||
+                      setweight(to_tsvector('simple',
+                          coalesce((SELECT d.name FROM director d WHERE d.id = NEW.director_id), '')), 'B');
+                  RETURN NEW;
+              END
+              $$;
+
+              CREATE TRIGGER movie_search_vector_trg
+                  BEFORE INSERT OR UPDATE ON movie
+                  FOR EACH ROW EXECUTE FUNCTION movie_search_vector_update();
+      rollback:
+        - sql:
+            sql: |
+              DROP TRIGGER movie_search_vector_trg ON movie;
+              DROP FUNCTION movie_search_vector_update();

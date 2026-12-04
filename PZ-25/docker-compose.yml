@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: movielib25
+      POSTGRES_USER: movielib25
+      POSTGRES_PASSWORD: movielib25
+    ports:
+      - "5436:5432"
+    volumes:
+      - movielib25-data:/var/lib/postgresql/data
+
+volumes:
+  movielib25-data:

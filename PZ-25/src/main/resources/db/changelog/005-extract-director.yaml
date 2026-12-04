@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-extract-director
+      author: andriy
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE director (
+                  id   BIGSERIAL PRIMARY KEY,
+                  name VARCHAR(255) NOT NULL UNIQUE
+              );
+              INSERT INTO director (name) SELECT DISTINCT director FROM movie;
+              ALTER TABLE movie ADD COLUMN director_id BIGINT REFERENCES director (id);
+              UPDATE movie m SET director_id = d.id FROM director d WHERE d.name = m.director;
+              ALTER TABLE movie ALTER COLUMN director_id SET NOT NULL;
+              DROP VIEW top_rated_movie;
+              DROP FUNCTION count_movies_by_director(VARCHAR);
+              ALTER TABLE movie DROP COLUMN director;
+              CREATE INDEX movie_director_id_idx ON movie (director_id);

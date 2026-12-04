@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - include:
+      file: 001-create-movie.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 002-seed-movie.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 003-create-top-rated-view.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 004-create-count-function.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 005-extract-director.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 006-recreate-top-rated-view.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 007-recreate-count-function.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 008-add-fulltext-search.yaml
+      relativeToChangelogFile: true

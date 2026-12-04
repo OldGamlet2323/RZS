@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-count-function
+      author: andriy
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE FUNCTION count_movies_by_director(director_name VARCHAR)
+              RETURNS BIGINT
+              LANGUAGE sql STABLE
+              AS $$
+                  SELECT COUNT(*) FROM movie WHERE lower(director) = lower(director_name)
+              $$;
+      rollback:
+        - sql:
+            sql: DROP FUNCTION count_movies_by_director(VARCHAR);

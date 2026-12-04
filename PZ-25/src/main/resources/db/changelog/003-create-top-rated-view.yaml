@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-top-rated-view
+      author: andriy
+      changes:
+        - createView:
+            viewName: top_rated_movie
+            selectQuery: >
+              SELECT id, title, director, release_year, genre, rating, poster_url
+              FROM movie
+              WHERE rating >= 8.7
